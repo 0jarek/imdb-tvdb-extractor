@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Smok, którego paszcza jest klapsem filmowym -->
+  <defs>
+    <clipPath id="stick"><rect x="14" y="50" width="88" height="14" rx="3"/></clipPath>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="#2a1747"/>
+  <!-- płomień w paszczy -->
+  <path d="M90 73 C70 60 52 66 40 58 C42 66 34 68 22 66 C32 74 28 78 20 82 C40 84 66 84 90 80Z" fill="#ff8a1f"/>
+  <path d="M90 75 C72 68 58 72 46 68 C48 74 42 76 36 78 C54 80 72 80 90 79Z" fill="#ffd84a"/>
+  <!-- górna szczęka: ramię klapsa -->
+  <g transform="rotate(13 100 64)">
+    <path d="M84 30 C92 16 106 10 120 12 C112 18 106 26 104 38Z" fill="#ffd84a"/>
+    <path d="M66 30 C70 18 80 10 92 9 C86 16 84 24 84 34Z" fill="#ffd84a"/>
+    <path d="M14 50 C12 38 22 33 34 36 C44 38 50 34 58 29 C72 21 96 25 104 40 C108 48 108 56 102 62 L14 54Z" fill="#2fbf71"/>
+    <circle cx="24" cy="43" r="3" fill="#14532d"/>
+    <path d="M60 41 L80 35 C81 44 68 49 60 41Z" fill="#fff"/>
+    <circle cx="72" cy="40.500" r="3.500" fill="#2a1747"/>
+    <g clip-path="url(#stick)">
+      <rect x="14" y="50" width="88" height="14" fill="#fff"/>
+      <path d="M20 64l10-14h12l-10 14zM44 64l10-14h12l-10 14zM68 64l10-14h12l-10 14zM92 64l10-14h12l-10 14z" fill="#15101f"/>
+    </g>
+    <path d="M18 64h10l-5 10zM32 64h8l-4 7z" fill="#fff"/>
+  </g>
+  <!-- dolna szczęka: tabliczka klapsa -->
+  <path d="M24 84h10l-5-10zM38 84h8l-4-7z" fill="#fff"/>
+  <path d="M100 60 L118 66 L108 74 L120 82 L108 88 L118 98 L100 100Z" fill="#1f9457"/>
+  <rect x="18" y="82" width="88" height="34" rx="6" fill="#2fbf71"/>
+  <rect x="25" y="89" width="74" height="20" rx="3" fill="#15101f"/>
+  <path d="M55 92v14l13-7z" fill="#fff"/>
+  <circle cx="100" cy="68" r="8" fill="#1f9457"/>
+  <circle cx="100" cy="68" r="3" fill="#ffd84a"/>
+</svg>
