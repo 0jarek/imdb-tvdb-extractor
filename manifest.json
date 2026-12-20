@@ -1,17 +1,23 @@
 {
   "manifest_version": 3,
-  "name": "IMDB + TheTVDB extractor - Sidebar",
-  "version": "1.1",
-  "description": "Tworzy nazwę z tytułem, rokiem i identyfikatorami ze stron IMDb i TheTVDB.",
+  "name": "IMDB + TheTVDB + TMDB extractor",
+  "version": "1.5",
+  "default_locale": "en",
+  "description": "__MSG_description__",
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   "background": {
     "service_worker": "background.js"
   },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
   "action": {
-    "default_title": "IMDB + TheTVDB extractor",
+    "default_title": "IMDB + TheTVDB + TMDB extractor",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

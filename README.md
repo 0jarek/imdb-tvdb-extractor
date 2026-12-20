@@ -1,8 +1,12 @@
 <img src="icons/icon128.png" width="72" alt="" align="right">
 
-# IMDB + TheTVDB extractor
+# IMDB + TheTVDB + TMDB extractor
 
-Wtyczka do Chrome, Brave i innych przeglądarek opartych na Chromium. Ze strony filmu lub serialu na IMDb albo TheTVDB tworzy gotową nazwę z tytułem, rokiem i identyfikatorami, np. do nazwania folderu w bibliotece multimediów.
+[English version](README.en.md) · [Historia zmian](CHANGELOG.md)
+
+Wtyczka do Chrome, Brave i innych przeglądarek opartych na Chromium. Ze strony filmu lub serialu na IMDb, TheTVDB albo TMDB tworzy nazwę folderu lub pliku z tytułem oryginalnym, rokiem i identyfikatorami, które odczytuje [Jellyfin](https://jellyfin.org/docs/general/server/media/movies/). Format nazwy można zmienić w ustawieniach.
+
+<img src="docs/card-pl.png" width="410" alt="Karta z nazwą serialu Lost, wyborem identyfikatorów i przyciskiem Kopiuj">
 
 ## Przykład
 
@@ -10,6 +14,7 @@ Wtyczka do Chrome, Brave i innych przeglądarek opartych na Chromium. Ze strony 
 |---|---|
 | IMDb | `the.matrix.(1999).[imdbid-tt0133093]` |
 | TheTVDB | `lost.(2004).[tvdbid-73739].[imdbid-tt0411008].[tmdbid-4607]` |
+| TMDB | `the.matrix.(1999).[tmdbid-603].[imdbid-tt0133093]` |
 
 ## Instalacja
 
@@ -20,16 +25,59 @@ Wtyczka do Chrome, Brave i innych przeglądarek opartych na Chromium. Ze strony 
 
 ## Użycie
 
-1. Otwórz stronę filmu lub serialu na imdb.com albo thetvdb.com.
-2. Kliknij ikonę wtyczki. Po prawej stronie pojawi się panel z nazwą albo z informacją, dlaczego nie można jej utworzyć.
-3. Kliknij **Kopiuj do schowka**. Panel zamyka przycisk **✕**.
+1. Otwórz stronę filmu lub serialu na imdb.com, thetvdb.com albo themoviedb.org.
+2. Kliknij ikonę wtyczki. W prawym górnym rogu pojawi się karta z nazwą, a nazwa od razu trafi do schowka. Jeśli nazwy nie da się utworzyć, karta poda powód.
+3. W razie potrzeby odznacz niepotrzebne identyfikatory (wtyczka zapamięta wybór) albo popraw nazwę ręcznie. Po ręcznej zmianie kliknij **Kopiuj** lub naciśnij Enter.
+4. Kartę zamyka **✕**, klawisz Esc albo ponowne kliknięcie ikony.
+
+W Jellyfin nadaj tę nazwę folderowi filmu lub serialu. Plik filmu może nazywać się tak samo, z dodanym rozszerzeniem.
+
+## Ustawienia
+
+Otwiera je przycisk **⚙** na karcie. Zmiany zapisują się same, a podgląd pokazuje wynik.
+
+- **Szablon:** gotowy format z tabeli poniżej.
+- **Maska:** układ nazwy. Znaki poza polami trafiają do nazwy dokładnie tak, jak są wpisane.
+- **Litery** i **odstępy w tytule:** zmiana odstępów poprawia też maskę.
+- **Język:** polski albo angielski, domyślnie według przeglądarki.
+
+| Szablon | Wynik |
+|---|---|
+| Małe litery z kropkami (domyślny) | `the.matrix.(1999).[imdbid-tt0133093]` |
+| Dokumentacja Jellyfin | `The Matrix (1999) [imdbid-tt0133093]` |
+| Podkreślniki | `The_Matrix_(1999)_[imdbid-tt0133093]` |
+| Tylko tytuł i rok | `The Matrix (1999)` |
+
+### Pola maski
+
+| Pole | Znaczenie | Przykład |
+|---|---|---|
+| `{title}` | tytuł oryginalny | `the.matrix` |
+| `{year}` | rok | `1999` |
+| `{ids}` | wszystkie identyfikatory zaznaczone na karcie | `[tmdbid-603].[imdbid-tt0133093]` |
+| `{imdb}`, `{tvdb}`, `{tmdb}` | sam identyfikator z danego serwisu | `tt0133093` |
+
+Jeśli strona nie podaje wartości, pole znika razem z nawiasem, w którym stoi. Na przykład `{title} [imdbid-{imdb}]` bez identyfikatora IMDb daje sam tytuł.
+
+<details>
+<summary>Zrzut ekranu ustawień</summary>
+
+<img src="docs/settings-pl.png" width="700" alt="Strona ustawień: szablon, maska, podgląd, słownik pól i język">
+
+</details>
 
 ## Jak działa
 
-- Kliknięcie ikony uruchamia `content.js` w bieżącej karcie (`background.js`).
-- **IMDb:** tytuł oryginalny, rok i identyfikator są odczytywane z danych JSON zawartych w stronie.
-- **TheTVDB:** angielski tytuł (a gdy go nie ma, tytuł główny), rok pierwszej emisji lub premiery i identyfikator są odczytywane z treści strony. Identyfikatory IMDb i TMDB są dodawane, jeśli strona zawiera do nich linki.
-- Tytuł jest zapisywany małymi literami. Spacje, dwukropki i ukośniki są zamieniane na kropki, a apostrofy, myślniki i znaki niedozwolone w nazwach plików są usuwane.
+- Kliknięcie ikony uruchamia `content.js` w bieżącej karcie (`background.js`). Nazwę z maski składa `format.js`, a teksty w obu językach są w `i18n.js`.
+- Tytuł jest zawsze oryginalny. IMDb zapisuje go alfabetem łacińskim, a TheTVDB i TMDB w piśmie oryginału, np. japońskim.
+- **IMDb** daje identyfikator IMDb, **TheTVDB** identyfikator TVDB, a **TMDB** identyfikator TMDB. Identyfikatory pozostałych serwisów są dodawane, jeśli strona je podaje.
+- Znaki niedozwolone w nazwach plików są usuwane lub zamieniane na myślnik, np. `Face/Off` na `Face-Off`.
 - Jeśli strona nie podaje roku, nazwa powstaje bez niego.
+- Jeśli strona podaje tylko jeden identyfikator, jest on zawsze dodawany do nazwy.
 
-Wtyczka działa lokalnie: niczego nie wysyła i nie zapisuje.
+## Prywatność i uprawnienia
+
+Wtyczka działa lokalnie i niczego nie wysyła. Zapisuje tylko format nazwy, wybór identyfikatorów i język.
+
+- `activeTab` i `scripting`: odczyt bieżącej karty, dopiero po kliknięciu ikony.
+- `storage`: zapis ustawień.
