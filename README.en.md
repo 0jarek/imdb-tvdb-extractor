@@ -1,6 +1,6 @@
 <img src="icons/icon128.png" width="72" alt="" align="right">
 
-# IMDB + TheTVDB + TMDB extractor
+# Media Folder Namer
 
 [Polska wersja](README.md) · [Changelog](CHANGELOG.md)
 
@@ -77,7 +77,7 @@ If the page does not provide a value, the field disappears together with the bra
 
 ## Privacy and permissions
 
-The extension works locally and sends nothing. It stores only the name format, the identifier choice and the language.
+The extension works locally and sends nothing. It stores only the name format, the identifier choice and the language. Details: [privacy policy](PRIVACY.md).
 
 - `activeTab` and `scripting`: reading the current tab, only after you click the icon.
 - `storage`: saving the settings.

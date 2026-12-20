@@ -1,5 +1,11 @@
 # Historia zmian
 
+## 1.6 (2026-12-20)
+
+- Nowa nazwa: Media Folder Namer
+- Ikona w rozmiarach wymaganych przez Chrome Web Store
+- Polityka prywatności
+
 ## 1.5 (2026-12-20)
 
 - Obsługa TMDB (themoviedb.org), z identyfikatorem IMDb, jeśli strona go podaje

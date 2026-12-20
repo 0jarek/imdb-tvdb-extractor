@@ -1,6 +1,6 @@
 <img src="icons/icon128.png" width="72" alt="" align="right">
 
-# IMDB + TheTVDB + TMDB extractor
+# Media Folder Namer
 
 [English version](README.en.md) · [Historia zmian](CHANGELOG.md)
 
@@ -77,7 +77,7 @@ Jeśli strona nie podaje wartości, pole znika razem z nawiasem, w którym stoi.
 
 ## Prywatność i uprawnienia
 
-Wtyczka działa lokalnie i niczego nie wysyła. Zapisuje tylko format nazwy, wybór identyfikatorów i język.
+Wtyczka działa lokalnie i niczego nie wysyła. Zapisuje tylko format nazwy, wybór identyfikatorów i język. Szczegóły: [polityka prywatności](PRIVACY.md).
 
 - `activeTab` i `scripting`: odczyt bieżącej karty, dopiero po kliknięciu ikony.
 - `storage`: zapis ustawień.
