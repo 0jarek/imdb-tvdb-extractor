@@ -2,7 +2,7 @@
 
 # Media Folder Namer
 
-[English version](README.en.md) · [Historia zmian](CHANGELOG.md)
+[Chrome Web Store](https://chromewebstore.google.com/detail/afcbleongodmpkfocienbeifmiakhkgj) · [English version](README.en.md) · [Historia zmian](CHANGELOG.md)
 
 Wtyczka do Chrome, Brave i innych przeglądarek opartych na Chromium. Ze strony filmu lub serialu na IMDb, TheTVDB albo TMDB tworzy nazwę folderu lub pliku z tytułem oryginalnym, rokiem i identyfikatorami, które odczytuje [Jellyfin](https://jellyfin.org/docs/general/server/media/movies/). Format nazwy można zmienić w ustawieniach.
 
@@ -17,6 +17,10 @@ Wtyczka do Chrome, Brave i innych przeglądarek opartych na Chromium. Ze strony 
 | TMDB | `the.matrix.(1999).[tmdbid-603].[imdbid-tt0133093]` |
 
 ## Instalacja
+
+Najprościej zainstalować wtyczkę z [Chrome Web Store](https://chromewebstore.google.com/detail/afcbleongodmpkfocienbeifmiakhkgj). Działa to także w Brave, Edge i innych przeglądarkach opartych na Chromium. Wtyczka aktualizuje się wtedy sama.
+
+Instalacja ręczna:
 
 1. Pobierz plik ZIP z [najnowszego wydania](../../releases/latest) i rozpakuj go.
 2. Otwórz `chrome://extensions` (w Brave: `brave://extensions`).

@@ -2,7 +2,7 @@
 
 # Media Folder Namer
 
-[Polska wersja](README.md) · [Changelog](CHANGELOG.md)
+[Chrome Web Store](https://chromewebstore.google.com/detail/afcbleongodmpkfocienbeifmiakhkgj) · [Polska wersja](README.md) · [Changelog](CHANGELOG.md)
 
 An extension for Chrome, Brave and other Chromium-based browsers. From a movie or TV show page on IMDb, TheTVDB or TMDB it creates a folder or file name with the original title, the year and the identifiers that [Jellyfin](https://jellyfin.org/docs/general/server/media/movies/) reads. The name format can be changed in the settings.
 
@@ -17,6 +17,10 @@ An extension for Chrome, Brave and other Chromium-based browsers. From a movie o
 | TMDB | `the.matrix.(1999).[tmdbid-603].[imdbid-tt0133093]` |
 
 ## Installation
+
+The easiest way is to install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/afcbleongodmpkfocienbeifmiakhkgj). This also works in Brave, Edge and other Chromium-based browsers, and the extension then updates itself.
+
+Manual installation:
 
 1. Download the ZIP file from the [latest release](../../releases/latest) and unpack it.
 2. Open `chrome://extensions` (in Brave: `brave://extensions`).
