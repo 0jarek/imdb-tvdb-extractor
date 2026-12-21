@@ -85,3 +85,7 @@ The extension works locally and sends nothing. It stores only the name format, t
 
 - `activeTab` and `scripting`: reading the current tab, only after you click the icon.
 - `storage`: saving the settings.
+
+## License
+
+[MIT](LICENSE)

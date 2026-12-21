@@ -85,3 +85,7 @@ Wtyczka działa lokalnie i niczego nie wysyła. Zapisuje tylko format nazwy, wyb
 
 - `activeTab` i `scripting`: odczyt bieżącej karty, dopiero po kliknięciu ikony.
 - `storage`: zapis ustawień.
+
+## Licencja
+
+[MIT](LICENSE)
