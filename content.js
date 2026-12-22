@@ -194,20 +194,61 @@
     .copy { padding: 7px 18px; border: 0; font-weight: 600; background: var(--accent); color: var(--on-accent); }
     .copy:hover { filter: brightness(1.1); }
     .status { color: var(--muted); }
+    .timer { margin-top: 12px; color: var(--muted); font-size: 12px; }
+    .track { height: 3px; margin-bottom: 6px; overflow: hidden; background: var(--field); border-radius: 2px; }
+    .bar { height: 100%; background: var(--accent); transform-origin: left; }
     :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   `;
 
-  function openCard(heading, className) {
+  // Widoczne odliczanie do zamknięcia karty. Kliknięcie lub przejście do karty klawiaturą je zatrzymuje.
+  function countdown(card, close, seconds) {
+    const text = el("span");
+    const bar = el("div", { className: "bar" });
+    const timer = el("div", { className: "timer" }, el("div", { className: "track" }, bar), text);
+    card.append(timer);
+
+    let left = seconds;
+    const show = () => (text.textContent = t("closesIn", left));
+    show();
+    bar.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }],
+      { duration: seconds * 1000, easing: "linear", fill: "forwards" });
+    const interval = setInterval(() => {
+      left -= 1;
+      if (left > 0) show();
+      else close();
+    }, 1000);
+
+    const stop = () => {
+      clearInterval(interval);
+      card.removeEventListener("pointerdown", keep, true);
+      card.removeEventListener("focusin", keep, true);
+    };
+    const keep = () => {
+      stop();
+      timer.remove();
+      if (globalThis.extractorCard) globalThis.extractorCard.kept = true;
+    };
+    card.addEventListener("pointerdown", keep, true);
+    card.addEventListener("focusin", keep, true);
+    return stop;
+  }
+
+  // Karta zaczyna odliczanie, chyba że użytkownik już ją zatrzymał (keep).
+  async function openCard(heading, className, keep = false) {
+    const autoClose = await NameFormat.loadAutoClose();
     const host = el("div", { id: PANEL_ID, lang: I18n.lang });
     // Shadow DOM oddziela wygląd karty od stylów strony.
     const root = host.attachShadow({ mode: "open" });
     const onKey = (e) => {
       if (e.key === "Escape") close();
     };
+    let stopTimer = () => {};
     const close = () => {
+      stopTimer();
       window.removeEventListener("keydown", onKey, true);
       host.remove();
-      globalThis.extractorCard = null;
+      // Starsza karta nie może wyczyścić odwołania do nowszej.
+      if (globalThis.extractorCard?.close === close) globalThis.extractorCard = null;
     };
     window.addEventListener("keydown", onKey, true);
     // Pisanie w karcie nie może uruchamiać skrótów klawiszowych strony.
@@ -227,17 +268,21 @@
         logo(), el("div", { className: "title", textContent: heading }), settings, closeButton));
     root.append(el("style", { textContent: CSS }), card);
     document.documentElement.append(host);
-    globalThis.extractorCard = { close, url: location.href };
-    return card;
+    globalThis.extractorCard = { close, url: location.href, kept: keep };
+    return { card, startTimer() {
+      if (autoClose.enabled && !keep) stopTimer = countdown(card, close, autoClose.seconds);
+    } };
   }
 
-  function showMessage(text) {
+  async function showMessage(text) {
     const message = el("div", { className: "message", textContent: text });
     message.setAttribute("role", "alert");
-    openCard(t("cannotCreate"), "warn").append(message);
+    const { card, startTimer } = await openCard(t("cannotCreate"), "warn");
+    card.append(message);
+    startTimer();
   }
 
-  async function showItem(item) {
+  async function showItem(item, keep = false) {
     const format = await NameFormat.load();
     const { ids: saved = {} } = await chrome.storage.local.get("ids");
     // Jedyny identyfikator jest dodawany zawsze, więc wybór pojawia się dopiero przy kilku.
@@ -247,7 +292,8 @@
     const build = () =>
       NameFormat.build({ ...item, ids: usable.filter(([key]) => enabled(key)) }, format);
 
-    const card = openCard(item.year ? `${item.title} (${item.year})` : item.title, "");
+    const { card, startTimer } =
+      await openCard(item.year ? `${item.title} (${item.year})` : item.title, "", keep);
     const field = el("textarea", { rows: 1, spellcheck: false, value: build() });
     field.setAttribute("aria-label", t("name"));
     const status = el("span", { className: "status" });
@@ -307,6 +353,7 @@
 
     card.append(el("div", { className: "foot" },
       el("button", { className: "copy", textContent: t("copy"), onclick: copyByHand }), status));
+    startTimer();
     fit();
 
     // Zmiana formatu lub języka w ustawieniach odświeża otwartą kartę, chyba że nazwa była poprawiana ręcznie.
@@ -314,13 +361,27 @@
       if (field.isConnected && (edited || !(changes.nameFormat || changes.language))) return;
       chrome.storage.onChanged.removeListener(onSettings);
       if (!field.isConnected) return;
-      globalThis.extractorCard?.close();
-      await I18n.load();
-      showItem(item);
+      opening(async () => {
+        const kept = globalThis.extractorCard?.kept;
+        globalThis.extractorCard?.close();
+        await I18n.load();
+        await showItem(item, kept);
+      });
     };
     chrome.storage.onChanged.addListener(onSettings);
 
     await copy("clickCopy");
+  }
+
+  // Gdy karta się otwiera, kolejne kliknięcia ikony są pomijane, żeby nie powstały dwie karty.
+  async function opening(task) {
+    if (globalThis.extractorOpening) return;
+    globalThis.extractorOpening = true;
+    try {
+      await task();
+    } finally {
+      globalThis.extractorOpening = false;
+    }
   }
 
   async function main() {
@@ -336,9 +397,9 @@
     } catch (e) {
       if (!(e instanceof UserMessage)) console.error(e);
       globalThis.extractorCard?.close();
-      showMessage(t(e instanceof UserMessage ? e.message : "readError"));
+      await showMessage(t(e instanceof UserMessage ? e.message : "readError"));
     }
   }
 
-  main();
+  opening(main);
 })();

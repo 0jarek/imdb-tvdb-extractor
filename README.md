@@ -12,9 +12,9 @@ Wtyczka do Chrome, Brave i innych przeglądarek opartych na Chromium. Ze strony 
 
 | Strona | Wynik |
 |---|---|
-| IMDb | `the.matrix.(1999).[imdbid-tt0133093]` |
-| TheTVDB | `lost.(2004).[tvdbid-73739].[imdbid-tt0411008].[tmdbid-4607]` |
-| TMDB | `the.matrix.(1999).[tmdbid-603].[imdbid-tt0133093]` |
+| IMDb | `The Matrix (1999) [imdbid-tt0133093]` |
+| TheTVDB | `Lost (2004) [tvdbid-73739] [imdbid-tt0411008] [tmdbid-4607]` |
+| TMDB | `The Matrix (1999) [tmdbid-603] [imdbid-tt0133093]` |
 
 ## Instalacja
 
@@ -32,7 +32,7 @@ Instalacja ręczna:
 1. Otwórz stronę filmu lub serialu na imdb.com, thetvdb.com albo themoviedb.org.
 2. Kliknij ikonę wtyczki. W prawym górnym rogu pojawi się karta z nazwą, a nazwa od razu trafi do schowka. Jeśli nazwy nie da się utworzyć, karta poda powód.
 3. W razie potrzeby odznacz niepotrzebne identyfikatory (wtyczka zapamięta wybór) albo popraw nazwę ręcznie. Po ręcznej zmianie kliknij **Kopiuj** lub naciśnij Enter.
-4. Kartę zamyka **✕**, klawisz Esc albo ponowne kliknięcie ikony.
+4. Karta zamyka się sama po 5 sekundach, a pasek na dole pokazuje, ile czasu zostało. Kliknięcie karty zatrzymuje odliczanie i karta zostaje otwarta. Zawsze można ją zamknąć przyciskiem **✕**, klawiszem Esc albo ponownym kliknięciem ikony.
 
 W Jellyfin nadaj tę nazwę folderowi filmu lub serialu. Plik filmu może nazywać się tak samo, z dodanym rozszerzeniem.
 
@@ -43,12 +43,13 @@ Otwiera je przycisk **⚙** na karcie. Zmiany zapisują się same, a podgląd po
 - **Szablon:** gotowy format z tabeli poniżej.
 - **Maska:** układ nazwy. Znaki poza polami trafiają do nazwy dokładnie tak, jak są wpisane.
 - **Litery** i **odstępy w tytule:** zmiana odstępów poprawia też maskę.
+- **Karta:** automatyczne zamykanie po wybranej liczbie sekund (od 1 do 3600, domyślnie 5) albo wyłączone.
 - **Język:** polski albo angielski, domyślnie według przeglądarki.
 
 | Szablon | Wynik |
 |---|---|
-| Małe litery z kropkami (domyślny) | `the.matrix.(1999).[imdbid-tt0133093]` |
-| Dokumentacja Jellyfin | `The Matrix (1999) [imdbid-tt0133093]` |
+| Dokumentacja Jellyfin (domyślny) | `The Matrix (1999) [imdbid-tt0133093]` |
+| Małe litery z kropkami | `the.matrix.(1999).[imdbid-tt0133093]` |
 | Podkreślniki | `The_Matrix_(1999)_[imdbid-tt0133093]` |
 | Tylko tytuł i rok | `The Matrix (1999)` |
 
@@ -56,9 +57,9 @@ Otwiera je przycisk **⚙** na karcie. Zmiany zapisują się same, a podgląd po
 
 | Pole | Znaczenie | Przykład |
 |---|---|---|
-| `{title}` | tytuł oryginalny | `the.matrix` |
+| `{title}` | tytuł oryginalny | `The Matrix` |
 | `{year}` | rok | `1999` |
-| `{ids}` | wszystkie identyfikatory zaznaczone na karcie | `[tmdbid-603].[imdbid-tt0133093]` |
+| `{ids}` | wszystkie identyfikatory zaznaczone na karcie | `[tmdbid-603] [imdbid-tt0133093]` |
 | `{imdb}`, `{tvdb}`, `{tmdb}` | sam identyfikator z danego serwisu | `tt0133093` |
 
 Jeśli strona nie podaje wartości, pole znika razem z nawiasem, w którym stoi. Na przykład `{title} [imdbid-{imdb}]` bez identyfikatora IMDb daje sam tytuł.
@@ -66,7 +67,7 @@ Jeśli strona nie podaje wartości, pole znika razem z nawiasem, w którym stoi.
 <details>
 <summary>Zrzut ekranu ustawień</summary>
 
-<img src="docs/settings-pl.png" width="700" alt="Strona ustawień: szablon, maska, podgląd, słownik pól i język">
+<img src="docs/settings-pl.png" width="700" alt="Strona ustawień: szablon, maska, podgląd, słownik pól, zamykanie karty i język">
 
 </details>
 
@@ -81,7 +82,7 @@ Jeśli strona nie podaje wartości, pole znika razem z nawiasem, w którym stoi.
 
 ## Prywatność i uprawnienia
 
-Wtyczka działa lokalnie i niczego nie wysyła. Zapisuje tylko format nazwy, wybór identyfikatorów i język. Szczegóły: [polityka prywatności](PRIVACY.md).
+Wtyczka działa lokalnie i niczego nie wysyła. Zapisuje tylko format nazwy, wybór identyfikatorów, czas zamykania karty i język. Szczegóły: [polityka prywatności](PRIVACY.md).
 
 - `activeTab` i `scripting`: odczyt bieżącej karty, dopiero po kliknięciu ikony.
 - `storage`: zapis ustawień.

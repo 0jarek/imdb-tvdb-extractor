@@ -38,6 +38,10 @@
   td:last-child { padding-right: 0; overflow-wrap: anywhere; }
   td button { padding: 3px 8px; }
   .language { margin-top: 28px; }
+  label.check { display: flex; align-items: center; gap: 8px; font-weight: 400; cursor: pointer; }
+  label.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  input.short { width: 120px; }
+  input:disabled { opacity: .5; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 </style>
 </head>
@@ -83,6 +87,17 @@
     <thead><tr><th data-t="field"></th><th data-t="meaning"></th><th data-t="example"></th></tr></thead>
     <tbody id="fields"></tbody>
   </table>
+
+  <h2 data-t="card"></h2>
+  <div class="row">
+    <label class="check"><input type="checkbox" id="auto-close"> <span data-t="autoClose"></span></label>
+  </div>
+  <div class="row">
+    <label for="seconds" data-t="seconds"></label>
+    <input id="seconds" class="short" type="number" min="1" step="1" inputmode="numeric" aria-describedby="seconds-error seconds-hint">
+    <p class="error" id="seconds-error" role="alert"></p>
+    <p class="hint" id="seconds-hint" data-t="autoCloseHint"></p>
+  </div>
 
   <div class="row language">
     <label for="language" data-t="language"></label>

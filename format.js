@@ -1,12 +1,16 @@
-// Tworzenie nazwy z maski. Wspólne dla karty na stronie (content.js) i ustawień (options.js).
+// Tworzenie nazwy z maski i ustawienia karty. Wspólne dla karty na stronie (content.js) i ustawień (options.js).
 globalThis.NameFormat = (() => {
   const TEMPLATES = {
-    templateDots: { mask: "{title}.({year}).{ids}", letters: "lower", separator: "." },
+    // Zapis z dokumentacji Jellyfin, np. "Avatar (2009) [imdbid-tt0499549]".
     templateJellyfin: { mask: "{title} ({year}) {ids}", letters: "original", separator: " " },
+    templateDots: { mask: "{title}.({year}).{ids}", letters: "lower", separator: "." },
     templateUnderscores: { mask: "{title}_({year})_{ids}", letters: "original", separator: "_" },
     templateShort: { mask: "{title} ({year})", letters: "original", separator: " " }
   };
-  const DEFAULT = TEMPLATES.templateDots;
+  const DEFAULT = TEMPLATES.templateJellyfin;
+  // Automatyczne zamykanie karty.
+  const AUTO_CLOSE = { enabled: true, seconds: 5 };
+  const MAX_SECONDS = 3600;
   const ID_FIELDS = { imdb: "imdbid", tvdb: "tvdbid", tmdb: "tmdbid" };
   const FIELDS = ["title", "year", "ids", ...Object.keys(ID_FIELDS)];
   const GROUP = /\([^()]*\)|\[[^[\]]*\]|\{[^{}]*\}/;
@@ -85,5 +89,10 @@ globalThis.NameFormat = (() => {
     return { ...DEFAULT, ...nameFormat };
   }
 
-  return { TEMPLATES, DEFAULT, FIELDS, cleanTitle, maskError, usesId, idTag, values, build, changeSeparator, load };
+  async function loadAutoClose() {
+    const { autoClose } = await chrome.storage.local.get("autoClose");
+    return { ...AUTO_CLOSE, ...autoClose };
+  }
+
+  return { TEMPLATES, DEFAULT, AUTO_CLOSE, MAX_SECONDS, loadAutoClose, FIELDS, cleanTitle, maskError, usesId, idTag, values, build, changeSeparator, load };
 })();

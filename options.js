@@ -87,11 +87,37 @@ $("reset").addEventListener("click", () => {
   write(NameFormat.DEFAULT);
   save();
 });
+// Pokazuje błąd przy liczbie sekund i zwraca ustawienie do zapisu albo null.
+function checkAutoClose() {
+  const enabled = $("auto-close").checked;
+  const text = $("seconds").value.trim();
+  const seconds = Number(text);
+  const valid = /^\d+$/.test(text) && seconds >= 1 && seconds <= NameFormat.MAX_SECONDS;
+  $("seconds").disabled = !enabled;
+  $("seconds").setAttribute("aria-invalid", String(enabled && !valid));
+  $("seconds-error").textContent = enabled && !valid
+    ? `${t("badSeconds", NameFormat.MAX_SECONDS)} ${t("notSaved")}` : "";
+  return enabled && !valid ? null : { enabled, seconds: valid ? seconds : null };
+}
+
+async function saveAutoClose() {
+  $("status").textContent = "";
+  const setting = checkAutoClose();
+  if (!setting) return;
+  // Przy wyłączonym zamykaniu zostaje ostatni poprawny czas.
+  setting.seconds ??= (await NameFormat.loadAutoClose()).seconds;
+  await chrome.storage.local.set({ autoClose: setting });
+  $("status").textContent = t("saved");
+}
+
+$("auto-close").addEventListener("input", saveAutoClose);
+$("seconds").addEventListener("input", saveAutoClose);
 $("language").addEventListener("input", async () => {
   await chrome.storage.local.set({ language: $("language").value });
   await I18n.load();
   translate();
   render();
+  checkAutoClose();
   $("status").textContent = t("saved");
 });
 
@@ -99,6 +125,11 @@ $("language").addEventListener("input", async () => {
   $("language").value = await I18n.load();
   translate();
   write(await NameFormat.load());
+  const autoClose = await NameFormat.loadAutoClose();
+  $("auto-close").checked = autoClose.enabled;
+  $("seconds").value = autoClose.seconds;
+  $("seconds").max = NameFormat.MAX_SECONDS;
+  $("seconds").disabled = !autoClose.enabled;
   $("mask").setSelectionRange($("mask").value.length, $("mask").value.length);
   render();
 })();

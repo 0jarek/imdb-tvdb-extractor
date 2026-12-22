@@ -12,9 +12,9 @@ An extension for Chrome, Brave and other Chromium-based browsers. From a movie o
 
 | Page | Result |
 |---|---|
-| IMDb | `the.matrix.(1999).[imdbid-tt0133093]` |
-| TheTVDB | `lost.(2004).[tvdbid-73739].[imdbid-tt0411008].[tmdbid-4607]` |
-| TMDB | `the.matrix.(1999).[tmdbid-603].[imdbid-tt0133093]` |
+| IMDb | `The Matrix (1999) [imdbid-tt0133093]` |
+| TheTVDB | `Lost (2004) [tvdbid-73739] [imdbid-tt0411008] [tmdbid-4607]` |
+| TMDB | `The Matrix (1999) [tmdbid-603] [imdbid-tt0133093]` |
 
 ## Installation
 
@@ -32,7 +32,7 @@ Manual installation:
 1. Open a movie or TV show page on imdb.com, thetvdb.com or themoviedb.org.
 2. Click the extension icon. A card with the name appears in the top right corner and the name is copied to the clipboard. If the name cannot be created, the card says why.
 3. If needed, clear the identifiers you do not want (the choice is remembered) or edit the name. After editing, click **Copy** or press Enter.
-4. Close the card with **✕**, the Esc key or another click on the icon.
+4. The card closes by itself after 5 seconds, and a bar at the bottom shows the time left. Clicking the card stops the countdown and the card stays open. You can always close it with **✕**, the Esc key or another click on the icon.
 
 In Jellyfin, give this name to the movie or show folder. The movie file can have the same name plus its extension.
 
@@ -43,12 +43,13 @@ Open them with the **⚙** button on the card. Changes are saved automatically a
 - **Template:** a ready-made format from the table below.
 - **Mask:** the layout of the name. Characters outside the fields go into the name exactly as typed.
 - **Letters** and **spaces in the title:** changing the spaces also updates the mask.
+- **Card:** close automatically after a chosen number of seconds (1 to 3600, 5 by default), or never.
 - **Language:** Polish or English, by default the same as the browser.
 
 | Template | Result |
 |---|---|
-| Lowercase with dots (default) | `the.matrix.(1999).[imdbid-tt0133093]` |
-| Jellyfin documentation | `The Matrix (1999) [imdbid-tt0133093]` |
+| Jellyfin documentation (default) | `The Matrix (1999) [imdbid-tt0133093]` |
+| Lowercase with dots | `the.matrix.(1999).[imdbid-tt0133093]` |
 | Underscores | `The_Matrix_(1999)_[imdbid-tt0133093]` |
 | Title and year only | `The Matrix (1999)` |
 
@@ -56,9 +57,9 @@ Open them with the **⚙** button on the card. Changes are saved automatically a
 
 | Field | Meaning | Example |
 |---|---|---|
-| `{title}` | original title | `the.matrix` |
+| `{title}` | original title | `The Matrix` |
 | `{year}` | year | `1999` |
-| `{ids}` | all identifiers selected on the card | `[tmdbid-603].[imdbid-tt0133093]` |
+| `{ids}` | all identifiers selected on the card | `[tmdbid-603] [imdbid-tt0133093]` |
 | `{imdb}`, `{tvdb}`, `{tmdb}` | the identifier from one service only | `tt0133093` |
 
 If the page does not provide a value, the field disappears together with the brackets around it. For example, `{title} [imdbid-{imdb}]` without an IMDb identifier gives just the title.
@@ -66,7 +67,7 @@ If the page does not provide a value, the field disappears together with the bra
 <details>
 <summary>Settings screenshot</summary>
 
-<img src="docs/settings-en.png" width="700" alt="Settings page: template, mask, preview, field dictionary and language">
+<img src="docs/settings-en.png" width="700" alt="Settings page: template, mask, preview, field dictionary, card closing and language">
 
 </details>
 
@@ -81,7 +82,7 @@ If the page does not provide a value, the field disappears together with the bra
 
 ## Privacy and permissions
 
-The extension works locally and sends nothing. It stores only the name format, the identifier choice and the language. Details: [privacy policy](PRIVACY.md).
+The extension works locally and sends nothing. It stores only the name format, the identifier choice, the card closing time and the language. Details: [privacy policy](PRIVACY.md).
 
 - `activeTab` and `scripting`: reading the current tab, only after you click the icon.
 - `storage`: saving the settings.

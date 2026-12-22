@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Media Folder Namer",
-  "version": "1.6",
+  "version": "1.7",
   "default_locale": "en",
   "description": "__MSG_description__",
   "permissions": [
