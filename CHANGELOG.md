@@ -5,6 +5,7 @@
 - Domyślny format nazwy jak w dokumentacji Jellyfin, np. `The Matrix (1999) [imdbid-tt0133093]`. Zapisany wcześniej własny format zostaje bez zmian.
 - Karta zamyka się sama po 5 sekundach i pokazuje odliczanie. Kliknięcie karty je zatrzymuje.
 - W ustawieniach można zmienić czas zamykania karty albo je wyłączyć.
+- Poprawka: szybkie kliknięcia ikony nie otwierają już kilku kart naraz.
 
 ## 1.6 (2026-12-20)
 
